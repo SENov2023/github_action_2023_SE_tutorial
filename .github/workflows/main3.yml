@@ -12,6 +12,9 @@ jobs:
   build:
 
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
 
     steps:
     - name: Checkout
@@ -25,7 +28,7 @@ jobs:
         java-version: '17'
 
     - name: Build with Maven
-      run: mvn -B package -Pcoverage
+      run: mvn -B verify
 
     - name: Generate JaCoCo badge
       id: jacoco
@@ -41,7 +44,7 @@ jobs:
         echo "branches = ${{ steps.jacoco.outputs.branches }}"
 
     - name: Upload JaCoCo coverage report as a workflow artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: jacoco-report
         path: target/site/jacoco/
